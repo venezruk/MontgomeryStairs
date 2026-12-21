@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "MontgomeryStairs (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "MontgomeryStairs (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
