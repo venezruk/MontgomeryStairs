@@ -11,9 +11,44 @@
     <Grid Padding="24,16,24,16" RowSpacing="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Home" />
-        <TextBlock Grid.Row="1" Text="This is the Home page" />
+        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Выполнение криптопреобразования" />
+        <TextBox Grid.Row="1"
+                 x:Name="InputTextBox"
+                 Header="Исходное сообщение"
+                 PlaceholderText="Введите текст для шифрования"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 Height="250"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Name="OpenFile"
+                    Click="OpenFile_Click">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <SymbolIcon Symbol="OpenFile" />
+                    <TextBlock Text="Загрузить" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Button Name="SaveToFile"
+                    Click="SaveToFile_Click"
+                    Margin="5"
+                    Grid.Column="1">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <SymbolIcon Symbol="Save" />
+                    <TextBlock Text="Сохранить" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+        </Grid>
     </Grid>
 </Page>

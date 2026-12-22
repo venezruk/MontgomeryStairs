@@ -46,6 +46,9 @@ namespace MontgomeryStairs
                     case "about":
                         NavFrame.Navigate(typeof(AboutPage));
                         break;
+                    case "theory":
+                        NavFrame.Navigate(typeof(TheoryPage));
+                        break;
                     default:
                         throw new InvalidOperationException($"Unknown navigation item tag: {item.Tag}");
                 }

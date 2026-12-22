@@ -11,9 +11,45 @@
     <Grid Padding="24,16,24,16" RowSpacing="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="About" />
-        <TextBlock Grid.Row="1" Text="This is the About page" />
+        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="О программе" />
+        <TextBlock Grid.Row="1" 
+                   TextWrapping="Wrap"
+                   Text="Настольное приложение для шифрования и дешифрования текста с помощью алгоритма шифрования на эллиптических кривых (ECC) и лестницы Монтгомери." />
+        <TextBlock Style="{StaticResource TitleTextBlockStyle}"
+                   Grid.Row="2"
+                   Text="Входные данные"/>
+        <TextBlock Grid.Row="3" TextWrapping="Wrap">
+            <Run Text="M – исходное сообщение (байт)." /><LineBreak /><Run 
+                 Text="Qpub – открытый ключ получателя (x-координата точки на кривой Curve25519) (32 байта)." /><LineBreak /><Run 
+                 Text="Keph – одноразовый секретный ключ отправителя (формируется ГПСЧ) (32 байта)." /><LineBreak /><Run 
+                 Text="N – одноразовый вектор инициализации (синхропосылка) для симметричного AEAD-шифрования (12 байт)." />
+        </TextBlock>
+        <TextBlock Style="{StaticResource TitleTextBlockStyle}"
+                   Grid.Row="4"
+                   Text="Константы"/>
+        <TextBlock Grid.Row="5" TextWrapping="Wrap">
+            <Run Text="p = 2²⁵⁵ - 19 – модуль конечного поля." /><LineBreak /><Run 
+                 Text="A = 486662 – коэффициент формы кривой." /><LineBreak /><Run 
+                 Text="G(u = 9) – фиксированная стартовая точка на кривой для получения открытого ключа (Q = k · G)." /><LineBreak /><Run/>
+        </TextBlock>
+        <TextBlock Style="{StaticResource TitleTextBlockStyle}"
+           Grid.Row="6"
+           Text="О разработке"/>
+        <TextBlock  Grid.Row="7"
+                    TextWrapping="Wrap">
+                    <Run Text="Разработчик: студент 434 группы СПбГТИ(ТУ) " />
+                    <Run Text="Курзенев Андрей Сергеевич." FontWeight="SemiBold" /><LineBreak/><Run Text="Дисциплина:" />
+                    <Run Text="Информационная безопасность." FontWeight="SemiBold" /><LineBreak/><Run Text="Преподаватели:" /><LineBreak/>
+                    <Run Text="доцент, кандидат технических наук Кузнецова Галина Викторовна," FontWeight="SemiBold"/><LineBreak/>
+                    <Run Text="доцент, кандидат технических наук Макарук Роман Валерьевич." FontWeight="SemiBold"/>
+        </TextBlock>
     </Grid>
 </Page>
