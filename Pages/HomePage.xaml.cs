@@ -7,6 +7,7 @@ using Windows.Storage;
 using Windows.Storage.Pickers;
 using Windows.UI.Popups;
 using WinRT.Interop;
+using Microsoft.UI.Xaml.Navigation;
 
 namespace MontgomeryStairs.Pages
 {
@@ -20,6 +21,8 @@ namespace MontgomeryStairs.Pages
         public HomePage()
         {
             InitializeComponent();
+
+            this.NavigationCacheMode = NavigationCacheMode.Required;
 
             _privateKey = Curve25519Cipher.GeneratePrivateKey();
             _publicKey = Curve25519Cipher.GetPublicKey(_privateKey);
@@ -128,21 +131,44 @@ namespace MontgomeryStairs.Pages
                 };
 
                 await dialog.ShowAsync();
-
                 return;
             }
 
             try
             {
-                OutputTextBox.Text = Curve25519Cipher.DecryptText(InputTextBox.Text, _privateKey, out _lastSteps);
+                OutputTextBox.Text = Curve25519Cipher.DecryptText(InputTextBox.Text.Trim(), _privateKey, out _lastSteps);
                 ShowStepsButton.Visibility = Visibility.Visible;
+            }
+            catch (FormatException)
+            {
+                var dialog = new ContentDialog
+                {
+                    Title = "Неверный формат данных",
+                    Content = "Введенный текст не является зашифрованным сообщением (ожидается корректная строка в формате Base64).",
+                    CloseButtonText = "ОК",
+                    XamlRoot = this.XamlRoot
+                };
+
+                await dialog.ShowAsync();
+            }
+            catch (System.Security.Cryptography.CryptographicException)
+            {
+                var dialog = new ContentDialog
+                {
+                    Title = "Ошибка дешифрования",
+                    Content = "Не удалось расшифровать сообщение: данные повреждены или не совпадает ключ расшифрования.",
+                    CloseButtonText = "ОК",
+                    XamlRoot = this.XamlRoot
+                };
+
+                await dialog.ShowAsync();
             }
             catch (Exception ex)
             {
                 var dialog = new ContentDialog
                 {
-                    Title = "Ошибка шифрования",
-                    Content = $"{ex.Message}",
+                    Title = "Ошибка дешифрования",
+                    Content = ex.Message,
                     CloseButtonText = "ОК",
                     XamlRoot = this.XamlRoot
                 };
