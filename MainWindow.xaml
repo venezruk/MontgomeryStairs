@@ -47,11 +47,6 @@
                 </NavigationViewItem>
                 <NavigationViewItem Content="О программе" Tag="about">
                     <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xEA3A;" />
-                    </NavigationViewItem.Icon>
-                </NavigationViewItem>
-                <NavigationViewItem Content="Теоретические сведения" Tag="theory">
-                    <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE946;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
