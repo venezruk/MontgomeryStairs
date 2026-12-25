@@ -8,107 +8,152 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid Padding="24,16,24,16" RowSpacing="24">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Выполнение криптопреобразования" />
-        <TextBox Grid.Row="1"
-                 x:Name="InputTextBox"
-                 Header="Исходное сообщение"
-                 PlaceholderText="Введите текст для шифрования/дешифрования"
-                 AcceptsReturn="True"
-                 TextWrapping="Wrap"
-                 Height="250"
-                 ScrollViewer.VerticalScrollBarVisibility="Auto"
-                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
-        <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Padding="24,16,24,24" RowSpacing="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
 
-            <Button Name="OpenFile"
-                    Click="OpenFile_Click">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <SymbolIcon Symbol="OpenFile" />
-                    <TextBlock Text="Загрузить" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
+            <!-- Заголовок и выбор текущего пользователя -->
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="320"/>
+                </Grid.ColumnDefinitions>
 
-            <Button Name="SaveToFile"
-                    Click="SaveToFile_Click"
-                    Margin="5"
-                    Grid.Column="1">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <SymbolIcon Symbol="Save" />
-                    <TextBlock Text="Сохранить" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
+                <TextBlock Style="{StaticResource TitleTextBlockStyle}"
+                           Text="Выполнение криптопреобразования"
+                           VerticalAlignment="Center"/>
+
+                <ComboBox x:Name="CurrentUserComboBox"
+                          Grid.Column="1"
+                          Header="Вы вошли как (текущий пользователь)"
+                          DisplayMemberPath="UserName"
+                          SelectionChanged="CurrentUserComboBox_SelectionChanged"
+                          HorizontalAlignment="Stretch"/>
+            </Grid>
+
+            <TextBox Grid.Row="1"
+                     x:Name="InputTextBox"
+                     Header="Исходное сообщение"
+                     PlaceholderText="Введите текст для шифрования/дешифрования"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     Height="190"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+                <Button Name="OpenFile" Click="OpenFile_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <SymbolIcon Symbol="OpenFile" />
+                        <TextBlock Text="Загрузить" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+
+                <Button Name="SaveToFile" Click="SaveToFile_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <SymbolIcon Symbol="Save" />
+                        <TextBlock Text="Сохранить" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <!-- Панель выбора получателя (ЦРК) и закрытого ключа -->
+            <Grid Grid.Row="3" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Шифрование -->
+                <Border Grid.Column="0" Padding="12" CornerRadius="8"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel Spacing="10">
+                        <ComboBox x:Name="ReceiverComboBox"
+                                  Header="Получатель сообщения (из ЦРК)"
+                                  DisplayMemberPath="UserName"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <Button Name="StartEncrypt"
+                                Click="StartEncrypt_Click"
+                                Style="{StaticResource AccentButtonStyle}"
+                                HorizontalAlignment="Stretch">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <SymbolIcon Symbol="ProtectedDocument" />
+                                <TextBlock Text="Зашифровать текст" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- Расшифрование -->
+                <Border Grid.Column="1" Padding="12" CornerRadius="8"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <PasswordBox x:Name="PrivateKeyBox"
+                                         Header="Закрытый ключ текущего пользователя (d)"
+                                         PlaceholderText="Вставьте ключ или загрузите .key"/>
+
+                            <Button Grid.Column="1" VerticalAlignment="Bottom"
+                                    ToolTipService.ToolTip="Загрузить личный файл ключа (.key)"
+                                    Click="LoadKeyFile_Click">
+                                <SymbolIcon Symbol="OpenFile"/>
+                            </Button>
+                        </Grid>
+
+                        <Button Name="StartDecode"
+                                Click="StartDecode_Click"
+                                HorizontalAlignment="Stretch">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <SymbolIcon Symbol="Permissions" />
+                                <TextBlock Text="Расшифровать текст" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <TextBox Grid.Row="4"
+                     x:Name="OutputTextBox"
+                     Header="Полученное сообщение"
+                     PlaceholderText="Здесь появится зашифрованный/расшифрованный текст"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     Height="190"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+
+            <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="8">
+                <Button Name="SaveToFileOutputText" Click="SaveToFileOutputText_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <SymbolIcon Symbol="Save" />
+                        <TextBlock Text="Сохранить" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+
+                <Button Name="ShowStepsButton"
+                        Visibility="Collapsed"
+                        Click="ShowStepsButton_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <SymbolIcon Symbol="Find" />
+                        <TextBlock Text="Просмотреть шаги криптопреобразования" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
         </Grid>
-        <Grid Grid.Row="3" HorizontalAlignment="Center">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <Button Name="StartEncrypt"
-                    Click="StartEncrypt_Click"
-                    Grid.Column="0">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <SymbolIcon Symbol="ProtectedDocument" />
-                    <TextBlock Text="Зашифровать текст" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
-            <Button Name="StartDecode"
-                    Margin="5"
-                    Click="StartDecode_Click"
-                    Grid.Column="1">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <SymbolIcon Symbol="Permissions" />
-                    <TextBlock Text="Расшифровать текст" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
-        </Grid>
-        <TextBox Grid.Row="4"
-         x:Name="OutputTextBox"
-         Header="Полученное сообщение"
-         PlaceholderText="Здесь появится зашифрованный/расшифрованный текст"
-         AcceptsReturn="True"
-         TextWrapping="Wrap"
-         Height="250"
-         ScrollViewer.VerticalScrollBarVisibility="Auto"
-         ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
-        <Grid Grid.Row="5">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-
-            <Button Name="SaveToFileOutputText"
-            Click="SaveToFileOutputText_Click"
-            Margin="5"
-            Grid.Column="0">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <SymbolIcon Symbol="Save" />
-                    <TextBlock Text="Сохранить" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
-
-            <Button Name="ShowStepsButton"
-                    Visibility="Collapsed"
-                    Click="ShowStepsButton_Click"
-                    Margin="5"
-                    Grid.Column="1">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <SymbolIcon Symbol="Find" />
-                    <TextBlock Text="Просмотреть шаги криптопреобразования" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
-        </Grid>
-    </Grid>
+    </ScrollViewer>
 </Page>

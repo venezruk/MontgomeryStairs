@@ -1,0 +1,124 @@
+<Page
+    x:Class="MontgomeryStairs.Pages.KeyManager"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:MontgomeryStairs"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="24,16,24,24" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и выбор текущего пользователя -->
+        <Grid ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Style="{StaticResource TitleTextBlockStyle}"
+                       Text="Центр распределения ключей (ЦРК)"
+                       VerticalAlignment="Center"/>
+
+            <ComboBox x:Name="CurrentUserComboBox"
+                      Grid.Column="1"
+                      Header="Текущий пользователь (Я вошёл как)"
+                      DisplayMemberPath="UserName"
+                      SelectionChanged="CurrentUserComboBox_SelectionChanged"
+                      HorizontalAlignment="Stretch"/>
+        </Grid>
+
+        <!-- Панель регистрации нового абонента -->
+        <Border Grid.Row="1" Padding="16" CornerRadius="8"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="NewUserNameBox"
+                         Header="Регистрация нового абонента (закрытый ключ сохраняется в личный .key файл)"
+                         PlaceholderText="Введите ФИО или должность (например, Алексей – Аналитик)" />
+
+                <Button Grid.Column="1" VerticalAlignment="Bottom"
+                        Style="{StaticResource AccentButtonStyle}"
+                        Click="RegisterUser_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE710;" FontSize="16"/>
+                        <TextBlock Text="Создать абонента и сохранить ключ"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Таблица пользователей ЦРК -->
+        <Border Grid.Row="2" CornerRadius="8"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Заголовки колонок таблицы -->
+                <Grid Padding="16,12,16,12" ColumnSpacing="12"
+                      Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                      BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                      BorderThickness="0,0,0,1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="130"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="ID" FontWeight="SemiBold"/>
+                    <TextBlock Grid.Column="1" Text="Абонент" FontWeight="SemiBold"/>
+                    <TextBlock Grid.Column="2" Text="Открытый ключ Q.X (Hex)" FontWeight="SemiBold"/>
+                    <TextBlock Grid.Column="3" Text="Открытый ключ Q.Y (Hex)" FontWeight="SemiBold"/>
+                    <TextBlock Grid.Column="4" Text="Дата создания" FontWeight="SemiBold"/>
+                </Grid>
+
+                <!-- Строки таблицы -->
+                <ListView x:Name="UsersTableListView" Grid.Row="1" SelectionMode="Single">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Padding" Value="0"/>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:KdcUser">
+                            <Grid Padding="16,10,16,10" ColumnSpacing="12"
+                                  BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                                  BorderThickness="0,0,0,1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90"/>
+                                    <ColumnDefinition Width="220"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="130"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" Text="{x:Bind Id}" FontFamily="Consolas" FontSize="12" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="{x:Bind UserName}" TextWrapping="Wrap" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="2" Text="{x:Bind PublicKeyX}" FontFamily="Consolas" FontSize="11" TextWrapping="Wrap" IsTextSelectionEnabled="True" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="3" Text="{x:Bind PublicKeyY}" FontFamily="Consolas" FontSize="11" TextWrapping="Wrap" IsTextSelectionEnabled="True" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="4" Text="{x:Bind CreatedAt}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

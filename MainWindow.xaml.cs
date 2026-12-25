@@ -2,9 +2,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using MontgomeryStairs.Pages;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+using System;
 
 namespace MontgomeryStairs
 {
@@ -42,6 +40,9 @@ namespace MontgomeryStairs
                 {
                     case "home":
                         NavFrame.Navigate(typeof(HomePage));
+                        break;
+                    case "keys":
+                        NavFrame.Navigate(typeof(KeyManager));
                         break;
                     case "about":
                         NavFrame.Navigate(typeof(AboutPage));

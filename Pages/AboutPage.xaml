@@ -8,48 +8,56 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid Padding="24,16,24,16" RowSpacing="24">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="О программе" />
-        <TextBlock Grid.Row="1" 
-                   TextWrapping="Wrap"
-                   Text="Настольное приложение для шифрования и дешифрования текста с помощью алгоритма шифрования на эллиптических кривых (ECC) и лестницы Монтгомери." />
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}"
-                   Grid.Row="2"
-                   Text="Входные данные"/>
-        <TextBlock Grid.Row="3" TextWrapping="Wrap">
-            <Run Text="M – исходное сообщение (байт)." /><LineBreak /><Run 
-                 Text="Qpub – открытый ключ получателя (x-координата точки на кривой Curve25519) (32 байта)." /><LineBreak /><Run 
-                 Text="Keph – одноразовый секретный ключ отправителя (формируется ГПСЧ) (32 байта)." /><LineBreak /><Run 
-                 Text="N – одноразовый вектор инициализации (синхропосылка) для симметричного AEAD-шифрования (12 байт)." />
-        </TextBlock>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}"
-                   Grid.Row="4"
-                   Text="Константы"/>
-        <TextBlock Grid.Row="5" TextWrapping="Wrap">
-            <Run Text="p = 2²⁵⁵ - 19 – модуль конечного поля." /><LineBreak /><Run 
-                 Text="A = 486662 – коэффициент формы кривой." /><LineBreak /><Run 
-                 Text="G(u = 9) – фиксированная стартовая точка на кривой для получения открытого ключа (Q = k · G)." /><LineBreak /><Run/>
-        </TextBlock>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}"
-           Grid.Row="6"
-           Text="О разработке"/>
-        <TextBlock  Grid.Row="7"
-                    TextWrapping="Wrap">
-                    <Run Text="Разработчик: студент 434 группы СПбГТИ(ТУ) " />
-                    <Run Text="Курзенев Андрей Сергеевич." FontWeight="SemiBold" /><LineBreak/><Run Text="Дисциплина:" />
-                    <Run Text="Информационная безопасность." FontWeight="SemiBold" /><LineBreak/><Run Text="Преподаватели:" /><LineBreak/>
-                    <Run Text="доцент, кандидат технических наук Кузнецова Галина Викторовна," FontWeight="SemiBold"/><LineBreak/>
-                    <Run Text="доцент, кандидат технических наук Макарук Роман Валерьевич." FontWeight="SemiBold"/>
-        </TextBlock>
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Padding="24,16,24,24" RowSpacing="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="О программе" />
+            <TextBlock Grid.Row="1"
+                       TextWrapping="Wrap"
+                       Text="Настольное приложение для шифрования и дешифрования текста напрямую точками эллиптической кривой (схема Эль-Гамаля на ECC с кодированием Коблица) и встроенным Центром распределения ключей." />
+
+            <TextBlock Style="{StaticResource TitleTextBlockStyle}"
+                       Grid.Row="2"
+                       Text="Входные данные"/>
+            <TextBlock Grid.Row="3" TextWrapping="Wrap">
+                <Run Text="M – исходное сообщение, преобразуемое в точки кривой (x_m, y_m) методом Коблица." /><LineBreak />
+                <Run Text="Q = (X, Y) – открытый ключ получателя из Центра распределения ключей (точка на кривой)." /><LineBreak />
+                <Run Text="r – одноразовый случайный скаляр отправителя (256 бит, формируется ГПСЧ)." /><LineBreak />
+                <Run Text="d – личный закрытый ключ получателя для дешифрования (256 бит, хранится в .key-файле)." />
+            </TextBlock>
+
+            <TextBlock Style="{StaticResource TitleTextBlockStyle}"
+                       Grid.Row="4"
+                       Text="Константы кривой secp256k1"/>
+            <TextBlock Grid.Row="5" TextWrapping="Wrap">
+                <Run Text="p = 2²⁵⁶ - 2³² - 977 – модуль конечного поля." /><LineBreak />
+                <Run Text="y² ≡ x³ + 7 (mod p) – уравнение эллиптической кривой (A = 0, B = 7)." /><LineBreak />
+                <Run Text="G = (x_G, y_G) – базовая точка-генератор для вычисления открытого ключа (Q = d · G)." />
+            </TextBlock>
+
+            <TextBlock Style="{StaticResource TitleTextBlockStyle}"
+                       Grid.Row="6"
+                       Text="О разработке"/>
+            <TextBlock Grid.Row="7"
+                       TextWrapping="Wrap">
+                <Run Text="Разработчик: студент 434 группы СПбГТИ(ТУ) " />
+                <Run Text="Курзенев Андрей Сергеевич." FontWeight="SemiBold" /><LineBreak/>
+                <Run Text="Дисциплина: " />
+                <Run Text="Информационная безопасность." FontWeight="SemiBold" /><LineBreak/>
+                <Run Text="Преподаватели:" /><LineBreak/>
+                <Run Text="доцент, кандидат технических наук Кузнецова Галина Викторовна," FontWeight="SemiBold"/><LineBreak/>
+                <Run Text="доцент, кандидат технических наук Макарук Роман Валерьевич." FontWeight="SemiBold"/>
+            </TextBlock>
+        </Grid>
+    </ScrollViewer>
 </Page>
